@@ -20,6 +20,9 @@ package no.nibio.vips.logic.entity;
 
 import java.io.Serializable;
 import java.util.Date;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -55,6 +58,7 @@ public class ModelInformation implements Serializable {
 
     @JoinColumn(name = "vipscore_instance_id", referencedColumnName = "vipscore_instance_id")
     @ManyToOne
+    @JsonIgnore
     private VipsCoreInstance vipsCoreInstanceId;
 
     @Column(name = "date_first_registered")
