@@ -22,7 +22,7 @@
  */
 
 // The globally available map objects
-var map, featureOverlay, newFeatureOverlay, nurseryPoisOverlay, apiaryLayer, zoneLayer;//, apiaryPoisOverlay;
+var map, featureOverlay, newFeatureOverlay, nurseryPoisOverlay, zoneLayer;
 
 // Override localization settings for this particular web page
 var hardcodedLanguage = "nb";
@@ -214,20 +214,6 @@ async function initMap()
             style: diseaseSpreadingPoiStyle
         });
 
-        // Get Mattilsynet's layer for apiary sites
-        let apiarySource = new ol.source.ImageWMS({
-            url: 'https://kart.mattilsynet.no/wmscache/service',
-            params: {"LAYERS": "Mattilsynet_Bigaardsplasser"},
-            ratio: 1,
-            projection: ol.proj.get("EPSG:25833")
-        });
-
-        apiaryLayer = new ol.layer.Image({
-            source: apiarySource,
-            visible: true,
-            opacity: 1.0
-        });
-
         // Get the zone map, produced by geomatikkseksjonen from information from Mattilsynet
         let zoneSource = new ol.source.ImageWMS({
             url: 'https://wms.nibio.no/cgi-bin/parebrann',
@@ -250,7 +236,6 @@ async function initMap()
                 topo4,
                 zoneLayer,
                 nurseryPoisOverlay,
-                apiaryLayer,
                 featureOverlay,
                 newFeatureOverlay
             ],
@@ -402,22 +387,11 @@ function diseaseSpreadingPoiStyle(feature, resolution)
 
             return [outerCircle, innerCircle, icon];
         }
-    } else if (feature.getProperties()["pointOfInterestTypeId"] == "6") // Apiary site - not in use
-    {
-        return [new ol.style.Style({
-                image: new ol.style.Icon({
-                    src: 'icons/bees-icon-25.png',
-                    scale: 0.2,
-                    anchor: [0.3, 1]
-                })
-            })];
-
-    }
-
+    } 
     return getOpenLayersDefaultStyle();
 }
 
-// Collect disease spreading pois (currently only apiary sites) from observation api and render them
+// Collect disease spreading pois (currently only nurseries) from observation api and render them
 function getAndRenderDiseaseSpreadingPois()
 {
     // Nurseries
